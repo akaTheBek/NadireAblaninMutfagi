@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anne Eli Lezzetleri | Sipariş Sayfası</title>
+    <style>
+        :root {
+            --primary-color: #e67e22;
+            --secondary-color: #2c3e50;
+            --background-color: #fcf8f2;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+            color: var(--secondary-color);
+        }
+
+        header {
+            background-color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            margin: 0 0 5px 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            margin: 0;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Yemek Kartları Bölümü */
+        .menu-section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .menu-section h2 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .food-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .food-info h3 {
+            margin: 0 0 5px 0;
+            font-size: 1.2rem;
+        }
+
+        .food-info p {
+            margin: 0;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+
+        .price-tag {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Sipariş Formu Bölümü */
+        .order-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+
+        .order-section h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .submit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 6px;
+            width: 100%;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .submit-btn:hover {
+            background-color: #d35400;
+        }
+
+        .note {
+            font-size: 0.85rem;
+            color: #e74c3c;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Anne Eli Lezzetleri</h1>
+        <p>Günlük, taze ve sevgiyle hazırlanan ev yemekleri</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- Sol Taraf: Yemek Listesi -->
+        <div class="menu-section">
+            <h2>Bugünün Menüsü</h2>
+            
+            <div class="food-item">
+                <div class="food-info">
+                    <h3>Zeytinyağlı Yaprak Sarması (Porsiyon)</h3>
+                    <p>İncecik sarılmış, bol limonlu ve taze naneli.</p>
+                </div>
+                <div class="price-tag">150 TL</div>
+            </div>
+
+            <div class="food-item">
+                <div class="food-info">
+                    <h3>Ev Yapımı Mantı (Porsiyon)</h3>
+                    <p>Elde açma hamur, özel sosu ve yoğurduyla birlikte.</p>
+                </div>
+                <div class="price-tag">180 TL</div>
+            </div>
+
+            <div class="food-item">
+                <div class="food-info">
+                    <h3>Cevizli Ev Baklavası (Kilo)</h3>
+                    <p>40 kat incecik yufka, bol cevizli geleneksel lezzet.</p>
+                </div>
+                <div class="price-tag">450 TL</div>
+            </div>
+        </div>
+
+        <!-- Sağ Taraf: Sipariş ve Tarih Seçim Formu -->
+        <div class="order-section">
+            <h2>Hemen Sipariş Ver</h2>
+            <form id="orderForm">
+                
+                <div class="form-group">
+                    <label for="fullName">Adınız Soyadınız</label>
+                    <input type="text" id="fullName" required placeholder="Örn: Ahmet Yılmaz">
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Telefon Numaranız</label>
+                    <input type="tel" id="phone" required placeholder="05xx xxx xx xx">
+                </div>
+
+                <div class="form-group">
+                    <label for="foodSelect">Seçeceğiniz Ürün</label>
+                    <select id="foodSelect" required>
+                        <option value="">Lütfen yemek seçin...</option>
+                        <option value="yaprak_sarmasi">Zeytinyağlı Yaprak Sarması (150 TL)</option>
+                        <option value="manti">Ev Yapımı Mantı (180 TL)</option>
+                        <option value="baklava">Cevizli Ev Baklavası (450 TL)</option>
+                    </select>
+                </div>
+
+                <!-- Tarih Seçici Bölümü -->
+                <div class="form-group">
+                    <label for="deliveryDate">Teslim Almak İstediğiniz Tarih</label>
+                    <input type="date" id="deliveryDate" required>
+                    <p class="note">* Siparişlerin en az 1 gün önceden verilmesi gerekmektedir.</p>
+                </div>
+
+                <button type="submit" class="submit-btn">Siparişi WhatsApp ile Gönder</button>
+            </form>
+        </div>
+
+    </div>
+
+    <script>
+        // Bugünün tarihini alıp tarih seçicide geçmiş günleri engelleme
+        const today = new Date();
+        // En azından yarını seçebilmesi için (hazırlık süresi)
+        const tomorrow = new Date(today);
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        
+        const minDate = `${yyyy}-${mm}-${dd}`;
+        document.getElementById('deliveryDate').setAttribute('min', minDate);
+
+        // Siparişi WhatsApp'a yönlendirme fonksiyonu
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const foodElement = document.getElementById('foodSelect');
+            const foodText = foodElement.options[foodElement.selectedIndex].text;
+            const date = document.getElementById('deliveryDate').value;
+            
+            // Tarihi daha şık bir formata çevirelim (GG/AA/YYYY)
+            const formattedDate = date.split('-').reverse().join('/');
+
+            // WhatsApp mesaj şablonu
+            const message = `Merhaba Anne Eli Lezzetleri! Yeni bir siparişim var:\n\n` +
+                            `👤 *İsim:* ${name}\n` +
+                            `📞 *Telefon:* ${phone}\n` +
+                            `🍛 *Ürün:* ${foodText}\n` +
+                            `📅 *İstenen Tarih:* ${formattedDate}`;
+
+            // Kendi numaranızı buraya yazın (Örn: 905XXXXXXXXX formatında)
+            const myPhoneNumber = "905513980846"; 
+            
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=${myPhoneNumber}&text=${encodeURIComponent(message)}`;
+            
+            // Kullanıcıyı yönlendir
+            window.open(whatsappUrl, '_blank');
+        });
+    </script>
+
+</body>
+</html>
